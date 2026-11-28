@@ -55,7 +55,7 @@ type SnapshotSite = {
   locales?: string[]
   preview?: string
   content?: { primaryCollections?: string[]; settingsGlobals?: string[] }
-  features?: { commerce?: boolean; posts?: boolean; social?: boolean; bookings?: boolean }
+  features?: { commerce?: boolean; posts?: boolean; social?: boolean }
 }
 
 /**
@@ -125,7 +125,6 @@ export async function loadSiteView(siteKey: string) {
       commerce: Boolean(site.features?.commerce),
       posts: Boolean(site.features?.posts ?? true),
       social: Boolean(site.features?.social),
-      bookings: Boolean(site.features?.bookings),
       inlineEditing: false,
     },
   }

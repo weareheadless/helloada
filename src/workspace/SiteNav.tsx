@@ -15,24 +15,27 @@ export function SiteNav({
   tenantId,
   siteName,
   liveSite,
-  bookings,
   view,
 }: {
   slug: string
   tenantId: string
   siteName: string
   liveSite: string
-  bookings: boolean
   view: SiteNavView
 }) {
   const base = sitePath(slug)
+  // Calendar is not a per-site option. Every tenant's Worker serves the same
+  // Mailflare calendar API, and a website that does not publish appointments
+  // still books them through forms and enquiries. A site's own
+  // `features.bookings` decides whether its public pages render the booking
+  // block; it must never hide the owner's calendar from the workspace.
   const items: Array<{ view: SiteNavView; label: string; href: string }> = [
     { view: '', label: 'Workspace', href: base },
     { view: 'growth', label: 'Growth', href: `${base}?view=growth` },
     { view: 'gallery', label: 'Gallery', href: `${base}?view=gallery` },
     { view: 'history', label: 'History', href: `${base}?view=history` },
     { view: 'messages', label: 'Messages', href: sitePath(slug, '/mail') },
-    ...(bookings ? [{ view: 'calendar' as const, label: 'Calendar', href: sitePath(slug, '/mail/calendar') }] : []),
+    { view: 'calendar', label: 'Calendar', href: sitePath(slug, '/mail/calendar') },
     { view: 'settings', label: 'Settings', href: sitePath(slug, '/settings') },
   ]
 

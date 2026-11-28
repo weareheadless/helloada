@@ -41,7 +41,6 @@ export default async function SiteMailPage({
         tenantId={tenantId}
         siteName={config.siteName}
         liveSite={config.routes.liveSite}
-        bookings={Boolean(config.features.bookings)}
         view={onCalendar ? 'calendar' : 'messages'}
       />
       <main className="helloada-mailbox-page">

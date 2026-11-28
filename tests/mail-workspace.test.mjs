@@ -10,7 +10,7 @@ test('the workspace has one mailbox and hands old links to it', () => {
   const nav = read('src/workspace/SiteNav.tsx')
   assert.match(nav, /view: 'messages', label: 'Messages'/)
   assert.match(nav, /href: sitePath\(slug, '\/mail'\)/)
-  assert.match(nav, /view: 'calendar' as const, label: 'Calendar', href: sitePath\(slug, '\/mail\/calendar'\)/)
+  assert.match(nav, /view: 'calendar', label: 'Calendar', href: sitePath\(slug, '\/mail\/calendar'\)/)
   const workspace = read('src/workspace/components/WebsiteWorkspace.tsx')
   // The mailbox and the calendar are the control-plane routes; the workspace
   // only hands an old ?view= link over instead of rendering a second surface.
@@ -42,5 +42,25 @@ test('the mailbox is the generated package mounted on the tenant bridge', () => 
 test('the workspace navigation keeps advanced content separate from Messages', () => {
   const nav = read('src/workspace/SiteNav.tsx')
   assert.match(nav, /Manage content ↗/)
-  assert.match(nav, /bookings\s*\?/)
+})
+
+test('the owner calendar is not gated on a site design feature', () => {
+  // A static site with no published booking block still books appointments
+  // through forms and enquiries, and its Worker serves the same calendar API.
+  // Hiding the calendar behind `features.bookings` made it a per-tenant option
+  // that most tenants never received.
+  const nav = read('src/workspace/SiteNav.tsx')
+  assert.match(nav, /view: 'calendar', label: 'Calendar'/)
+  assert.doesNotMatch(nav, /bookings\s*\?/, 'the calendar must not depend on site features')
+  for (const path of [
+    'src/workspace/SiteNav.tsx',
+    'src/app/[site]/mail/[[...path]]/page.tsx',
+    'src/workspace/WorkspacePage.tsx',
+    'src/workspace/SettingsPage.tsx',
+  ]) {
+    assert.doesNotMatch(read(path), /bookings=\{|bookings: boolean/, `${path} must not pass a bookings flag`)
+  }
+  const workspace = read('src/workspace/components/WebsiteWorkspace.tsx')
+  assert.match(workspace, /if \(searchParams\.get\('view'\) === 'calendar'\) \{\n    return <MailboxHandoff slug=\{slug\} target="\/mail\/calendar" \/>/)
+  assert.doesNotMatch(workspace, /view'\) === 'calendar' && site\.features\.bookings/)
 })
