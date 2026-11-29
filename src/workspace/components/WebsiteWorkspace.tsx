@@ -635,14 +635,15 @@ function MailboxHandoff({ slug, target }: { slug: string; target: string }) {
 
 export function WebsiteWorkspace({ slug }: { slug: string }) {
   const searchParams = useSearchParams()
-  const site = useHelloAdaSite()
   if (searchParams.get('view') === 'history') return <HelloAdaHistory />
   if (searchParams.get('view') === 'growth') return <GrowthWorkbench />
   if (searchParams.get('view') === 'gallery') return <HelloAdaGallery />
   // The mailbox and the calendar are one surface, owned by this app. Old
   // ?view= links land on it instead of rendering a second implementation.
+  // The calendar handoff is unconditional: it is the owner's shared calendar,
+  // not a feature the site's public design opts into.
   if (searchParams.get('view') === 'messages') return <MailboxHandoff slug={slug} target="/mail/inbox" />
-  if (searchParams.get('view') === 'calendar' && site.features.bookings) {
+  if (searchParams.get('view') === 'calendar') {
     return <MailboxHandoff slug={slug} target="/mail/calendar" />
   }
   return <ReviewWorkspace />

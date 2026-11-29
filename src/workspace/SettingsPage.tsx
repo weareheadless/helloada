@@ -36,7 +36,6 @@ export async function SettingsPage({ siteKey }: { siteKey: string }) {
         tenantId={tenantId}
         siteName={config.siteName}
         liveSite={config.routes.liveSite}
-        bookings={Boolean(config.features.bookings)}
         view="settings"
       />
       <main className="helloada-settings-page">
