@@ -2,6 +2,8 @@
 
 import { useCallback, useState } from 'react'
 
+import { BookingSettingsCard } from './BookingSettingsCard'
+
 export type SiteSettingsSnapshot = {
   identity: {
     tenantId: string
@@ -505,6 +507,8 @@ export function SiteSettings({
             These follow the domain. A domain property stays with the website when its address changes.
           </p>
         </section>
+
+        <BookingSettingsCard slug={slug} />
 
         <section className="hs-card hs-card-wide">
           <h2>Diagnostics</h2>

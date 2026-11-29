@@ -64,3 +64,28 @@ test('the owner calendar is not gated on a site design feature', () => {
   assert.match(workspace, /if \(searchParams\.get\('view'\) === 'calendar'\) \{\n    return <MailboxHandoff slug=\{slug\} target="\/mail\/calendar" \/>/)
   assert.doesNotMatch(workspace, /view'\) === 'calendar' && site\.features\.bookings/)
 })
+
+test('the settings page owns booking configuration, not the mailbox', () => {
+  // The calendar and the availability behind it are one dataset. The owner
+  // configures it beside the rest of the site record, and the tenant Worker
+  // remains the only place that stores or computes it.
+  const settings = read('src/workspace/components/SiteSettings.tsx')
+  assert.match(settings, /<BookingSettingsCard slug=\{slug\} \/>/)
+  const card = read('src/workspace/components/BookingSettingsCard.tsx')
+  assert.match(card, /\/owner\/workspace\/booking/, 'booking goes through the tenant workspace, not a second store')
+  assert.match(card, /operation: 'update_settings'/)
+  assert.match(card, /operation: 'create_type'/)
+  assert.match(card, /expectedRevision: revision/, 'settings writes are compare-and-swap')
+  assert.match(card, /expectedRevision: type\.revision/, 'type writes are compare-and-swap')
+  // Availability must never be computed in the control plane.
+  assert.doesNotMatch(card, /slotCount\([^)]*\)\s*to\s*compute|generateSlots/)
+})
+
+test('the diagnostics addresses are not squeezed into a per-cell column', () => {
+  // A fact grid puts label and value side by side, which left a URL about 15px
+  // wide so every address rendered one character per line.
+  const css = read('src/workspace/styles/settings.css')
+  const block = css.slice(css.indexOf('.hs-facts-grid {'))
+  assert.match(block.slice(0, 700), /\.hs-facts-grid > div \{[^}]*grid-template-columns: minmax\(0, 1fr\)/,
+    'each diagnostics cell must stack its label above its value')
+})

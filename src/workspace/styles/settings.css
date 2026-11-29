@@ -234,16 +234,155 @@
   text-decoration-color: currentColor;
 }
 
+/*
+ * A fact grid puts label and value side by side inside each cell, which is
+ * right for short values and wrong for a URL: at four columns a cell is about
+ * 247px, the label takes up to 220px, and the address is squeezed into the
+ * remainder so every one of them renders one character per line. Stack each
+ * cell instead and let the value own the full track.
+ */
 .hs-facts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 0 28px;
+  /* The track may not be wider than the card itself, so a phone shrinks it
+     instead of scrolling sideways. */
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 14px 28px;
+}
+
+.hs-facts-grid > div {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 0;
+  border-top: 0;
+}
+
+.hs-facts-grid dd {
+  font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
 }
 
 .hs-mono {
   font-family: ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, monospace;
   font-size: 12px !important;
   letter-spacing: -0.01em;
+}
+
+/* -- booking -------------------------------------------------------------- */
+
+.hs-subheading {
+  margin: 6px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--helloada-dim);
+}
+
+.hs-booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+}
+
+.hs-booking-days {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.hs-booking-days > legend {
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--helloada-dim);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hs-booking-day {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  font-size: 13px;
+}
+
+.hs-booking-day > .hs-check {
+  flex: 0 0 132px;
+  color: var(--helloada-ink);
+}
+
+.hs-booking-day input[type='time'] {
+  width: 118px;
+  height: 34px;
+  padding: 0 9px;
+  border: 1px solid var(--helloada-line);
+  border-radius: 8px;
+  background: var(--theme-input-bg, #fff);
+  color: var(--helloada-ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.hs-booking-dash {
+  color: var(--helloada-dim);
+}
+
+.hs-booking-closed {
+  font-size: 12px;
+}
+
+.hs-booking-types {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hs-booking-types > li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid var(--helloada-soft-line);
+}
+
+.hs-booking-types > li:first-child {
+  border-top: 0;
+}
+
+.hs-booking-type-name {
+  font-weight: 600;
+  color: var(--helloada-ink);
+}
+
+.hs-booking-types > li > .hs-muted {
+  flex: 1 1 auto;
+}
+
+.hs-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--helloada-muted);
+  font-size: 13px;
+}
+
+.hs-check input {
+  width: 15px;
+  height: 15px;
+  accent-color: var(--helloada-accent);
 }
 
 /* -- actions -------------------------------------------------------------- */
